@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brewè — Your Coffee, Your Ritual</title>
+<meta name="description" content="Brewè. Your coffee, your ritual. Espresso made effortless. Coming soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #211712;
+    --coffee: #2E2018;
+    --cream: #F4EBDC;
+    --cream-2: #EDE0CB;
+    --caramel: #C08A5E;
+    --muted: #8A6F5C;
+    --ink: #2A1D14;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--espresso);
+    border-bottom: 1px solid rgba(244, 235, 220, 0.12);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; color: var(--cream); letter-spacing: 0.02em; }
+  .logo span { color: var(--caramel); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .pill {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--espresso); background: var(--caramel);
+    padding: 8px 16px; border-radius: 999px;
+  }
+  .ig-link { color: var(--cream); font-size: 14px; font-weight: 500; border: 1px solid rgba(244,235,220,0.35); padding: 8px 16px; border-radius: 999px; }
+  .ig-link:hover { background: rgba(244,235,220,0.1); }
+
+  /* Hero */
+  .hero { background: var(--espresso); color: var(--cream); padding: 96px 0 0; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 20px;
+  }
+  .hero h1 { font-size: 64px; line-height: 1.08; font-weight: 600; margin-bottom: 20px; }
+  .hero h1 em { font-style: italic; color: var(--caramel); }
+  .hero p.lead { font-size: 19px; color: rgba(244,235,220,0.82); max-width: 480px; margin-bottom: 36px; }
+  .btn {
+    display: inline-block; background: var(--caramel); color: var(--espresso);
+    font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 999px;
+  }
+  .btn:hover { background: #D09A6C; }
+  .btn-whatsapp { background: #25D366; color: #0E2B1A; margin-left: 12px; }
+  .btn-whatsapp:hover { background: #3EDD78; }
+  .btn-ghost {
+    display: inline-block; color: var(--cream); font-weight: 500; font-size: 15px;
+    padding: 15px 10px; margin-left: 18px;
+  }
+  .hero-img { border-radius: 20px 20px 0 0; overflow: hidden; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 4.4; }
+
+  /* Product */
+  .product { background: var(--cream); padding: 110px 0; }
+  .product-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+  .product-img { border-radius: 20px; overflow: hidden; }
+  .product-img img { width: 100%; object-fit: cover; aspect-ratio: 4 / 4.6; }
+  .product h2 { font-size: 46px; line-height: 1.15; margin-bottom: 20px; }
+  .product h2 em { font-style: italic; color: var(--caramel); }
+  .product p { font-size: 17px; color: #5C4636; max-width: 480px; margin-bottom: 18px; }
+  .feature-list { margin-top: 28px; }
+  .feature-list li {
+    list-style: none; display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 0; border-top: 1px solid rgba(42,29,20,0.14); font-size: 16px; font-weight: 500;
+  }
+  .feature-list li:last-child { border-bottom: 1px solid rgba(42,29,20,0.14); }
+  .feature-list .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--caramel); margin-top: 8px; }
+
+  /* How it works */
+  .how { background: var(--cream-2); padding: 110px 0; }
+  .how h2 { font-size: 46px; line-height: 1.15; text-align: center; margin-bottom: 12px; }
+  .how h2 em { font-style: italic; color: var(--caramel); }
+  .how .sub { text-align: center; color: #5C4636; font-size: 17px; margin-bottom: 56px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step {
+    background: var(--cream); border-radius: 20px; padding: 36px 30px;
+    border: 1px solid rgba(42,29,20,0.1);
+  }
+  .step .num {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 700;
+    color: var(--caramel); letter-spacing: 0.18em; margin-bottom: 16px;
+  }
+  .step h3 { font-size: 25px; margin-bottom: 10px; }
+  .step p { font-size: 15px; color: #5C4636; }
+  .step .tag {
+    display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 600;
+    color: var(--espresso); background: var(--cream-2); padding: 6px 14px; border-radius: 999px;
+  }
+
+  /* Ritual */
+  .ritual { background: var(--espresso); color: var(--cream); padding: 110px 0; text-align: center; }
+  .ritual h2 { font-size: 46px; line-height: 1.3; max-width: 780px; margin: 0 auto 24px; }
+  .ritual h2 em { font-style: italic; color: var(--caramel); }
+  .ritual p { color: rgba(244,235,220,0.72); font-size: 17px; max-width: 560px; margin: 0 auto; }
+  .ritual-lines { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .ritual-lines span {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-style: italic;
+    border: 1px solid rgba(244,235,220,0.25); border-radius: 999px; padding: 10px 22px;
+  }
+
+  /* Campus Drop */
+  .campus { background: #E3AC66; color: var(--espresso); padding: 110px 0; }
+  .campus-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .campus .eyebrow { color: var(--espresso); }
+  .campus h2 { font-size: 46px; line-height: 1.15; margin-bottom: 16px; }
+  .campus h2 em { font-style: italic; }
+  .campus .sub { font-size: 17px; color: #4A2E1B; max-width: 480px; margin-bottom: 24px; }
+  .badge-free {
+    display: inline-block; background: var(--espresso); color: #E3AC66;
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px;
+    padding: 10px 22px; border-radius: 999px; margin-bottom: 28px;
+  }
+  .prizes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+  .prizes span {
+    background: var(--espresso); color: var(--cream); font-weight: 600; font-size: 14px;
+    padding: 10px 18px; border-radius: 999px; letter-spacing: 0.04em;
+  }
+  .campus .how-to { font-size: 17px; font-weight: 600; margin-bottom: 28px; }
+  .campus .how-to em { font-style: italic; color: var(--espresso); }
+  .btn-dark { background: var(--espresso); color: var(--cream); }
+  .btn-dark:hover { background: #3A281B; }
+  .btn-outline-dark {
+    display: inline-block; color: var(--espresso); font-weight: 600; font-size: 15px;
+    padding: 14px 28px; margin-left: 12px; border: 2px solid var(--espresso); border-radius: 999px;
+  }
+  .qr-card {
+    background: #FFFDF8; border-radius: 24px; padding: 32px 32px 28px; text-align: center;
+    box-shadow: 0 16px 40px rgba(43,26,18,0.20);
+  }
+  .qr-card img { width: 100%; max-width: 320px; margin: 0 auto; }
+  .qr-card p {
+    margin-top: 18px; font-family: 'Playfair Display', Georgia, serif; font-size: 22px;
+    font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .fineprint { font-size: 13px; color: rgba(43,26,18,0.68); margin-top: 48px; max-width: 720px; }
+  @media (max-width: 860px) {
+    .campus-grid { grid-template-columns: 1fr; gap: 40px; }
+    .campus h2 { font-size: 34px; }
+    .campus { padding: 72px 0; }
+    .btn-outline-dark { display: inline-block; margin: 14px 0 0; }
+  }
+
+  /* Launch */
+  .launch { background: var(--cream); padding: 110px 0; text-align: center; }
+  .launch h2 { font-size: 52px; line-height: 1.12; margin-bottom: 16px; }
+  .launch h2 em { font-style: italic; color: var(--caramel); }
+  .launch p { color: #5C4636; font-size: 17px; max-width: 520px; margin: 0 auto 36px; }
+  .launch .btn { font-size: 16px; padding: 17px 36px; }
+  .launch .handle { display: block; margin-top: 22px; color: var(--muted); font-size: 14px; }
+
+  /* Footer */
+  footer { background: var(--espresso); color: rgba(244,235,220,0.65); padding: 48px 0; }
+  .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .foot .logo { font-size: 24px; }
+  .foot p { font-size: 14px; }
+  .foot a { color: var(--cream); font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .hero { padding-top: 64px; }
+    .hero-grid, .product-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 44px; }
+    .hero-img img { aspect-ratio: 4 / 3.4; border-radius: 20px; }
+    .hero-img { border-radius: 20px; }
+    .product h2, .how h2, .ritual h2 { font-size: 34px; }
+    .launch h2 { font-size: 38px; }
+    .steps { grid-template-columns: 1fr; }
+    .product, .how, .ritual, .launch { padding: 72px 0; }
+    .pill { display: none; }
+    .btn-ghost { display: block; margin: 14px 0 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">brew<span>è</span></a>
+    <div class="nav-right">
+      <span class="pill">Coming soon</span>
+      <a class="ig-link" href="https://www.instagram.com/just.breweup" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Coming soon</span>
+      <h1>your coffee,<br><em>your ritual.</em></h1>
+      <p class="lead">Espresso made effortless. Real coffee, ready your way, whenever the moment calls for it.</p>
+      <a class="btn" href="https://www.instagram.com/just.breweup" target="_blank" rel="noopener">Follow @just.breweup</a>
+      <a class="btn-ghost" href="#essential">Meet the coffee &darr;</a>
+    </div>
+    <div class="hero-img">
+      <img src="images/hero.webp" alt="Brewè espresso pouch with a glass of iced coffee">
+    </div>
+  </div>
+</section>
+
+<section class="product" id="essential">
+  <div class="wrap product-grid">
+    <div class="product-img">
+      <img src="images/iced.webp" alt="A glass of iced coffee with milk">
+    </div>
+    <div>
+      <span class="eyebrow">Meet your new coffee essential</span>
+      <h2>Espresso, <em>in a pouch.</em></h2>
+      <p>Brewè takes the espresso you love and puts it in a pouch, ready when you are. No waiting, no fuss, just your coffee, made your way.</p>
+      <p>Pour it over ice, add water or milk, and your ritual is ready.</p>
+      <ul class="feature-list">
+        <li><span class="dot"></span>Real espresso, made effortless</li>
+        <li><span class="dot"></span>Your coffee, your way, with water or with milk</li>
+        <li><span class="dot"></span>Made for slow mornings and busy days alike</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>Good coffee. <em>Your rules.</em></h2>
+    <p class="sub">Three steps. No ceremony required.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">STEP 01</div>
+        <h3>Pour</h3>
+        <p>Open the pouch and pour the espresso over ice or into your favourite glass.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 02</div>
+        <h3>Mix it your way</h3>
+        <p>Add cold water for a clean, bold cup, or milk for something smooth and creamy.</p>
+        <span class="tag">With water</span>
+        <span class="tag">With milk</span>
+      </div>
+      <div class="step">
+        <div class="num">STEP 03</div>
+        <h3>Enjoy the ritual</h3>
+        <p>Sit back and enjoy it. Your coffee, exactly how you like it, every single time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ritual">
+  <div class="wrap">
+    <span class="eyebrow">The ritual</span>
+    <h2>Bad day? <em>Coffee.</em><br>Good day? <em>Coffee.</em></h2>
+    <p>Tired? Coffee. Sad? Coffee. Everyone needs coffee, and Brewè is made for every one of those moments.</p>
+    <div class="ritual-lines">
+      <span>Bad day? Coffee.</span>
+      <span>Good day? Coffee.</span>
+      <span>Tired? Coffee.</span>
+      <span>Sad? Coffee.</span>
+    </div>
+  </div>
+</section>
+
+<section class="campus">
+  <div class="wrap campus-grid">
+    <div>
+      <span class="eyebrow">Campus Drop</span>
+      <h2>Your luck.<br><em>Your coffee.</em></h2>
+      <p class="sub">One spin. A chance to win. A little caffeine chaos.</p>
+      <span class="badge-free">Free coffee up for grabs*</span>
+      <div class="prizes">
+        <span>Free Sample</span>
+        <span>10% Off</span>
+        <span>5% Off</span>
+        <span>Sticker Pack</span>
+        <span>Launch Deal</span>
+      </div>
+      <p class="how-to">Scan. <em>Spin.</em> Screenshot. DM us on Insta.</p>
+      <a class="btn btn-dark" href="https://lovely-paprenjak-fbfd6a.netlify.app/?ref=poster" target="_blank" rel="noopener">Spin to win</a>
+      <a class="btn-outline-dark" href="https://www.instagram.com/just.breweup" target="_blank" rel="noopener">DM @just.breweup</a>
+    </div>
+    <div class="qr-card">
+      <a href="https://lovely-paprenjak-fbfd6a.netlify.app/?ref=poster" target="_blank" rel="noopener">
+        <img src="images/qr-spin.png" alt="Scan the QR code to spin the Brewè wheel">
+      </a>
+      <p>Scan to spin</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="fineprint">*Prizes are subject to availability. Follow BREWÉ and DM your winning result to claim. One valid claim per eligible prize. 1 spin per visitor. Subject to campaign terms.</p>
+  </div>
+</section>
+
+<section class="launch">
+  <div class="wrap">
+    <span class="eyebrow">Launching soon</span>
+    <h2>We are <em>launching soon.</em></h2>
+    <p>Brewè is almost here. Follow us on Instagram to be first to know when your new coffee essential arrives.</p>
+    <a class="btn" href="https://www.instagram.com/just.breweup" target="_blank" rel="noopener">Follow @just.breweup</a>
+    <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/Iw10JW6eWIC99yOPTbS62m" target="_blank" rel="noopener">Join our WhatsApp Community</a>
+    <span class="handle">instagram.com/just.breweup</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#">brew<span>è</span></a>
+    <p>Your coffee, your ritual. Espresso made effortless.</p>
+    <p><a href="https://www.instagram.com/just.breweup" target="_blank" rel="noopener">@just.breweup on Instagram</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
